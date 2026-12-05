@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Video Generator</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#19233b;--text:#eef3ff;--muted:#9eabc7;--accent:#8b7cff;--line:#283451}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1d2750 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:32px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:750}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#a28cff,#4bd6d0);display:grid;place-items:center;color:#11152a;font-weight:900}
+.pill{border:1px solid #3d4967;border-radius:30px;padding:6px 11px;color:#c8d1e8;font-size:12px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:0 0 10px;letter-spacing:-1.2px}.sub{color:var(--muted);max-width:650px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}.panel{background:rgba(18,26,46,.94);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 55px #0003}
+h2{font-size:17px;margin:0 0 16px}.label{display:block;font-size:13px;color:#c4cee4;margin:17px 0 8px}
+textarea,select{width:100%;background:#0c1427;color:var(--text);border:1px solid #34415f;border-radius:12px;padding:13px;font:inherit;outline:none}
+textarea{min-height:150px;resize:vertical}textarea:focus,select:focus{border-color:var(--accent)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:12px;color:var(--muted);margin-top:8px}
+button{border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(100deg,#9584ff,#6b9bff);color:#10152b;font-weight:800;font-size:14px;cursor:pointer;width:100%;margin-top:18px}
+button:disabled{opacity:.65;cursor:wait}.preview{min-height:330px;border:1px dashed #425071;border-radius:16px;background:linear-gradient(145deg,#101a30,#0c1324);display:grid;place-items:center;text-align:center;padding:20px}
+.preview .play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#263456;color:#c8c2ff;font-size:23px;margin:0 auto 12px}
+.preview p{color:var(--muted);max-width:270px;margin:0 auto}.notice{margin-top:15px;border:1px solid #695a34;background:#2b2518;color:#f2dca7;border-radius:12px;padding:12px 14px;font-size:12px}
+.status{margin-top:12px;color:#c5d0e8;font-size:13px;min-height:20px}.foot{color:#7583a2;font-size:12px;margin-top:22px;text-align:center}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:22px 14px}.top{align-items:flex-start}.pill{max-width:135px;text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><div class="brand"><div class="logo">AI</div>AI Video Generator</div><div class="pill">Personal workspace · Prototype</div></header>
+ <h1>Turn your ideas into videos.</h1>
+ <p class="sub">Write a prompt, choose your format, and prepare a video generation job from one simple workspace.</p>
+ <main class="grid">
+  <section class="panel">
+   <h2>Create a video</h2>
+   <label class="label" for="prompt">Your prompt</label>
+   <textarea id="prompt" maxlength="1200" placeholder="Example: A peaceful cinematic view of a river at sunrise, soft golden light, gentle camera movement..."></textarea>
+   <div class="hint"><span id="count">0</span>/1200 characters. Be clear about the scene, style, lighting, and camera movement.</div>
+   <div class="controls">
+    <div><label class="label" for="ratio">Aspect ratio</label><select id="ratio"><option value="16:9">16:9 · YouTube</option><option value="9:16">9:16 · Shorts / Reels</option><option value="1:1">1:1 · Square</option></select></div>
+    <div><label class="label" for="duration">Duration</label><select id="duration"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select></div>
+   </div>
+   <button id="generate">Prepare generation</button>
+   <div class="status" id="status" aria-live="polite"></div>
+   <div class="notice">Generation is not connected yet. To create real videos, this prototype needs a video-generation provider API and a secure backend. Never put an API secret in this page.</div>
+  </section>
+  <section class="panel">
+   <h2>Video preview</h2>
+   <div class="preview" id="preview"><div><div class="play">▶</div><strong>Your video will appear here</strong><p>After an AI provider is connected, the generated clip and download option will show in this area.</p></div></div>
+   <div class="foot">Your prompts stay in this browser prototype; no video is uploaded or generated.</div>
+  </section>
+ </main>
+ <div class="foot">AI Video Generator · First prototype</div>
+</div>
+<script>
+const promptBox=document.getElementById('prompt'),count=document.getElementById('count'),status=document.getElementById('status');
+promptBox.addEventListener('input',()=>count.textContent=promptBox.value.length);
+document.getElementById('generate').addEventListener('click',()=>{
+ const p=promptBox.value.trim();
+ if(!p){status.textContent='Please write a prompt first.';promptBox.focus();return;}
+ status.textContent='Prompt is ready. Connect a video-generation API in the backend to render this video.';
+});
+</script>
+</body></html>
